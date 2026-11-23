@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saad Alshahrani - Computer Science, KFUPM</title>
+  <meta name="description" content="Portfolio of Saad Alshahrani, a computer science student at KFUPM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <!-- Apply the saved theme and language before the page paints,
+       so there is no flash of the wrong colours or the wrong direction -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+      if (localStorage.getItem("lang") === "ar") {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+      }
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header>
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#about" data-i18n="name">Saad Alshahrani</a>
+      <nav data-i18n-aria="nav.label" aria-label="Main">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#github" data-i18n="nav.github">GitHub</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="header-buttons">
+        <!-- Label is always in the language you switch TO, so it is readable to that reader -->
+        <button id="langToggle" type="button">العربية</button>
+        <button id="themeToggle" type="button" data-i18n-aria="theme.label" aria-label="Switch colour theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="greeting" id="greeting">Hello.</p>
+          <p class="remembered" id="remembered" hidden>
+            <span data-i18n="forget.prompt">Not you?</span>
+            <button type="button" id="forgetMe" class="link-button" data-i18n="forget.button">Forget my name</button>
+          </p>
+          <h1 data-i18n="name">Saad Alshahrani</h1>
+          <p class="tagline" data-i18n="hero.tagline">I build small tools that make everyday campus software behave.</p>
+          <p class="intro" data-i18n="hero.intro">
+            I am a computer science student at King Fahd University of Petroleum and Minerals,
+            working mostly in Java, Python, and the web. Most of what I build starts as a problem
+            I ran into myself, which is why the projects below lean practical rather than flashy.
+          </p>
+          <p class="actions">
+            <a class="button" href="#work" data-i18n="hero.cta">See my work</a>
+            <a href="#contact" data-i18n="hero.contact">Get in touch</a>
+          </p>
+        </div>
+        <picture class="portrait">
+          <source srcset="assets/images/saad.webp" type="image/webp" />
+          <img src="assets/images/saad.jpg" data-i18n-alt="hero.photoAlt" alt="Photo of Saad Alshahrani" width="475" height="492" fetchpriority="high" />
+        </picture>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <h2 data-i18n="work.title">Work</h2>
+        <p class="note" data-i18n="work.note">Filter by type, search by name, language, or tool, and sort the results. Your choices are remembered.</p>
+
+        <div class="toolbar">
+          <div class="filters" role="group" data-i18n-aria="work.filterLabel" aria-label="Filter projects">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+            <button type="button" class="chip" data-filter="java" aria-pressed="false" data-i18n="filter.java">Java</button>
+            <button type="button" class="chip" data-filter="web" aria-pressed="false" data-i18n="filter.web">Web</button>
+            <button type="button" class="chip" data-filter="team" aria-pressed="false" data-i18n="filter.team">Team</button>
+          </div>
+          <div class="tools">
+            <label class="search">
+              <span class="visually-hidden" data-i18n="work.searchLabel">Search projects</span>
+              <input type="search" id="projectSearch" data-i18n-placeholder="work.searchLabel" placeholder="Search projects" autocomplete="off" />
+            </label>
+            <label class="sort">
+              <span class="visually-hidden" data-i18n="work.sortLabel">Sort projects</span>
+              <select id="projectSort">
+                <option value="newest" data-i18n="sort.newest">Newest first</option>
+                <option value="oldest" data-i18n="sort.oldest">Oldest first</option>
+                <option value="az" data-i18n="sort.az">Name A to Z</option>
+                <option value="za" data-i18n="sort.za">Name Z to A</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="count" id="projectCount" aria-live="polite"></p>
+        <div id="projectList"></div>
+        <div class="empty" id="projectEmpty" hidden>
+          <p data-i18n="work.empty">No projects match that search.</p>
+          <button type="button" id="clearFilters" data-i18n="work.clear">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="github" class="alt">
+      <div class="wrap">
+        <h2 data-i18n="github.title">Latest on GitHub</h2>
+        <p class="note" data-i18n="github.note">Pulled live from the GitHub API each time the page loads.</p>
+        <div id="repoState" class="state" aria-live="polite"></div>
+        <ul class="repos" id="repoList"></ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <h2 data-i18n="skills.title">Skills</h2>
+        <ul class="skills reveal">
+          <li><span data-i18n="skills.languages">Languages</span> <bdi>Java, Python, JavaScript, HTML, CSS, SQL</bdi></li>
+          <li><span data-i18n="skills.comfortable">Comfortable with</span> <bdi data-i18n="skills.comfortableList">Object oriented design, Git and GitHub, REST APIs, responsive layout</bdi></li>
+          <li><span data-i18n="skills.learning">Learning now</span> <bdi data-i18n="skills.learningList">Web engineering, data science, accessibility</bdi></li>
+          <li><span data-i18n="skills.outside">Outside class</span> <bdi data-i18n="skills.outsideList">PC hardware, padel, Minecraft</bdi></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="alt">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <h2 data-i18n="contact.title">Contact</h2>
+          <p class="note" data-i18n="contact.note">Send a message and I will reply by email.</p>
+          <ul class="links">
+            <li><a href="mailto:saadmobarak0110@gmail.com" dir="ltr">saadmobarak0110@gmail.com</a></li>
+            <li><a href="https://github.com/xcwezr" dir="ltr">github.com/xcwezr</a></li>
+          </ul>
+        </div>
+
+        <form id="contactForm" class="reveal" novalidate>
+          <div class="field">
+            <label for="name" data-i18n="form.name">Name</label>
+            <input type="text" id="name" required aria-describedby="name-error" />
+            <p class="error" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email" data-i18n="form.email">Email</label>
+            <input type="email" id="email" dir="ltr" required aria-describedby="email-error" />
+            <p class="error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="message"><span data-i18n="form.message">Message</span> <span class="hint" id="messageCount" dir="ltr">0 / 500</span></label>
+            <textarea id="message" rows="5" maxlength="500" required aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error"></p>
+          </div>
+
+          <button class="button" type="submit" data-i18n="form.send">Send message</button>
+          <p class="status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.built">Built for SWE 363 at KFUPM.</p>
+      <p id="visitInfo" class="visit-info"></p>
+      <p id="year"></p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
