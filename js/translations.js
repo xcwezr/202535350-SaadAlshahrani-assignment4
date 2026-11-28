@@ -194,11 +194,11 @@ const TRANSLATIONS = {
     "skills.title": "المهارات",
     "skills.languages": "لغات البرمجة",
     "skills.comfortable": "أتقن",
-    "skills.comfortableList": "التصميم كائني التوجه، Git و GitHub، واجهات REST البرمجية، التصميم المتجاوب",
+    
     "skills.learning": "أتعلم حاليًا",
-    "skills.learningList": "هندسة الويب، علم البيانات، إمكانية الوصول",
+    
     "skills.outside": "خارج الدراسة",
-    "skills.outsideList": "عتاد الحاسب، البادل، ماينكرافت",
+    
 
     "contact.title": "تواصل",
     "contact.note": "أرسل رسالة وسأرد عليك عبر البريد الإلكتروني.",
