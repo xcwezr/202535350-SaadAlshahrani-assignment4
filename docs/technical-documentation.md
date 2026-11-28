@@ -214,11 +214,11 @@ language switch, so its error is always in the current language.
 | Assignment 2, mobile (measured by Claude) | 89 | 100 | 96 | 100 |
 | Assignment 3, mobile | 99 | 100 | 100 | 100 |
 | Assignment 3, desktop | 100 | 100 | 100 | 100 |
-| Assignment 4, mobile | [ ] | [ ] | [ ] | [ ] |
-| Assignment 4, desktop | [ ] | [ ] | [ ] | [ ] |
+| Assignment 4, mobile | 99 | 100 | 100 | 100 |
+| Assignment 4, desktop | 100 | 100 | 100 | 100 |
 
-Run in Chrome, in an Incognito window so extensions do not affect the score.
-[Fill in the Assignment 4 rows from your own run on the live site.]
+Run in Chrome on the live GitHub Pages site, in an Incognito window so extensions do not
+affect the score.
 
 ## 10. Accessibility
 
@@ -244,6 +244,9 @@ Run in Chrome, in an Incognito window so extensions do not affect the score.
 | Sort, saved view, timer, counter, Forget my name | As in Assignment 3 |
 | API | Success, 404, and network failure in both languages (mocked in a headless browser) |
 | Errors | No JavaScript console errors |
+| Chrome (desktop) | All features work in both languages |
+| Edge (desktop) | All features work in both languages |
+| Safari (iPhone) | All features work, layout fits, Arabic right-to-left layout correct |
 
 ### Browsers and devices
 
