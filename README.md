@@ -8,7 +8,7 @@ JavaScript: no frameworks, no dependencies, no build step.
 **Student:** Saad Alshahrani
 **Student ID:** 202535350
 **Course:** SWE 363, semester 261
-**Live site:** `https://github.com/xcwezr/202535350-SaadAlshahrani-assignment4`
+**Live site:** https://github.com/xcwezr/202535350-SaadAlshahrani-assignment4
 
 ## Highlights
 
